@@ -21,10 +21,15 @@ IT Job Finder is a mobile platform designed to streamline the job search and rec
 - **Smart Filters**: Quick filters for remote work, experience level, and more
 
 #### 📄 **Profile & CV Management**
-- **Comprehensive Profile**: Skills, experience, education, and portfolio
+- **Comprehensive Profile**: Complete professional profile with all career details
+- **Profile Photo Upload**: Upload and update profile avatar from gallery
+- **Social Links**: GitHub, LinkedIn, and portfolio website integration
+- **Skills Management**: Add, edit, and remove technical skills with visual tags
+- **Project Showcase**: Display experience projects with technologies, duration, and links
+- **Work Preferences**: Specify desired salary and work location (Remote/Onsite/Hybrid)
 - **CV Upload & Parsing**: AI-powered CV parsing to auto-fill profile data
 - **CV Manager**: Upload multiple versions of your CV
-- **Skill Tags**: Showcase your technical skills with visual tags
+- **Edit from Multiple Places**: Update profile from profile page or settings
 
 #### 💼 **Application Management**
 - **One-Click Apply**: Quick application using your existing profile
@@ -111,8 +116,11 @@ IT Job Finder is a mobile platform designed to streamline the job search and rec
 - **Framework**: Flutter 3.0+
 - **Language**: Dart 3.0+
 - **State Management**: Provider / Riverpod (planned)
-- **Navigation**: GoRouter / Navigator 2.0
-- **Local Storage**: SharedPreferences / Hive
+- **Navigation**: GoRouter 14.6+
+- **Local Storage**: SharedPreferences, Hive
+- **Image Handling**: image_picker 1.1+
+- **URL Launching**: url_launcher 6.3+
+- **Utilities**: uuid 4.5+ (ID generation), equatable 2.0+ (value comparison)
 
 #### Backend Integration (Planned)
 - **API**: RESTful API with NestJS
@@ -138,16 +146,81 @@ lib/
 │   ├── auth/            # Authentication
 │   │   └── screens/     # Login, Register, Role Selection
 │   ├── candidate/       # Candidate-specific features
-│   │   └── screens/     # Job search, Applications, Interviews, Profile
+│   │   ├── screens/     # Job search, Applications, Interviews, Profile
+│   │   │   ├── candidate_profile_screen.dart    # Main profile with all sections
+│   │   │   ├── edit_profile_screen.dart         # Comprehensive profile editor
+│   │   │   ├── projects_screen.dart             # Project management
+│   │   │   └── add_edit_project_screen.dart     # Add/Edit project form
+│   │   └── widgets/     # Candidate-specific widgets
 │   ├── employer/        # Employer-specific features
 │   │   └── screens/     # Job posting, Applications, Candidate search
 │   └── shared/          # Shared features
-│       └── screens/     # Chat, Notifications, Reviews, Forum, Badges
+│       └── screens/     # Chat, Notifications, Reviews, Forum, Badges, Settings
 ├── models/              # Data models
+│   ├── candidate_model.dart           # Candidate with WorkLocation enum
+│   └── experience_project_model.dart  # Project experience model
 ├── services/            # Business logic and API calls
 ├── widgets/             # Reusable widgets
+│   └── common/
+│       └── social_link_button.dart        # GitHub/LinkedIn buttons
 └── main.dart           # App entry point
 ```
+
+## 📱 Key Screens
+
+### Candidate Profile System
+
+#### **Candidate Profile Screen**
+The main profile screen displaying:
+- **Profile Header**: Avatar with camera upload, name, email, contact info
+- **Social Links**: GitHub, LinkedIn, Portfolio buttons with external link opening
+- **Action Buttons**: Edit Profile, Manage CV side-by-side
+- **Activity Overview**: Quick stats for applications, interviews, saved jobs, reviews
+- **Skills Section**: Visual skill tags with add/remove functionality
+- **Experience Projects**: Project cards with tech stacks and durations (shows top 3)
+- **Work Preferences**: Desired salary and work location display
+- **Badges & Rankings**: Achievement badges and points system
+
+#### **Edit Profile Screen**
+Comprehensive profile editing with sections:
+- **Basic Information**: Name, email, phone, location with validation
+- **Social Links**: GitHub, LinkedIn, Portfolio URL inputs
+- **Skills Management**: Dynamic skill chip system with add/remove
+- **Work Preferences**: 
+  - Desired salary input (USD/year)
+  - Work location selection (Remote/Onsite/Hybrid radio buttons)
+- **Form Validation**: Required fields, email validation, minimum lengths
+- **Auto-save**: Returns updated data to profile on save
+
+#### **Projects Management Screen**
+Full CRUD interface for experience projects:
+- **Project List**: Card-based list with edit/delete actions
+- **Empty State**: Beautiful placeholder for first-time users
+- **Floating Action Button**: Quick access to add new project
+- **Project Cards Display**:
+  - Project name and role
+  - Duration with "Present" support
+  - Description with ellipsis
+  - Technology tags (shows first 4 + counter)
+  - Edit and delete icons
+- **Confirmation Dialog**: Prevents accidental deletions
+
+#### **Add/Edit Project Screen**
+Detailed project form:
+- **Project Details**: Name, role, description (min 50 chars)
+- **Duration Section**: 
+  - Start/End date inputs (YYYY-MM format)
+  - "Currently working" checkbox
+- **Technologies**: Dynamic tag management
+- **Project URL**: Optional GitHub/portfolio link
+- **Validation**: Required fields and minimum description length
+- **UUID Generation**: Automatic unique ID for new projects
+
+### Settings Screen Integration
+- **Edit Profile Option**: Direct navigation to comprehensive edit screen
+- **Change Password**: Secure password update flow
+- **Preferences**: Notifications, dark mode, language selection
+- **Account Management**: Logout and account deletion options
 
 ### Design System
 
@@ -242,7 +315,19 @@ flutter build ios --release
 - ✅ Application management for both roles
 - ✅ Interview scheduling system
 - ✅ Complete interview management flow
-- ✅ Profile management (view, edit)
+- ✅ **Comprehensive Profile Management**
+  - ✅ Profile photo upload with image picker
+  - ✅ Basic info editing (name, email, phone, location)
+  - ✅ Social links (GitHub, LinkedIn, Portfolio)
+  - ✅ Skills management (add/remove with chips)
+  - ✅ Work preferences (desired salary, work location)
+  - ✅ Edit profile from Settings or Profile page
+- ✅ **Project Management System**
+  - ✅ Add, edit, delete experience projects
+  - ✅ Project details (name, role, description, duration)
+  - ✅ Technology tags for each project
+  - ✅ Project URL linking
+  - ✅ "Currently working" project tracking
 - ✅ CV upload and parsing UI
 - ✅ Reviews system (Company & Candidate reviews)
 - ✅ Forum/Community system (Posts, Comments, Discussions)
@@ -251,10 +336,12 @@ flutter build ios --release
 - ✅ Notifications center
 
 ### ⚠️ In Progress
-- 🔄 Backend API integration
+- 🔄 Backend API integration for profile data persistence
+- 🔄 Image upload to cloud storage (Firebase/AWS S3)
 - 🔄 Real-time messaging functionality
 - 🔄 Push notifications setup
 - 🔄 Advanced analytics
+- 🔄 State management integration (Riverpod) for profile data
 
 ### 📝 Planned Features
 - 🔜 AI-powered candidate search chat
@@ -280,44 +367,9 @@ flutter test test/widget_test.dart
 
 ## 🐛 Known Issues
 
-- Backend integration pending - currently using mock data
+- **Backend integration pending** - Profile, projects, and image uploads currently use local/mock data
+- **Image upload** - Photos stored locally; cloud storage integration pending
+- **State management** - Profile data not yet persisted across app restarts
 - Some TODO items in code need completion
 - Real-time features not yet functional
 - Push notifications not configured
-
-## 🤝 Contributing
-
-Contributions are welcome! Please follow these steps:
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 👥 Team
-
-- Developer: [Your Name]
-- Project Type: Academic / Personal Project
-
-## 📞 Contact
-
-For questions or feedback, please contact:
-- Email: [your-email@example.com]
-- GitHub: [your-github-profile]
-
-## 🙏 Acknowledgments
-
-- Flutter team for the amazing framework
-- The open-source community for various packages used in this project
-- All contributors and supporters
-
----
-
-**Note**: This is an ongoing project. Features and documentation are continuously being updated.
-
-**Last Updated**: January 2025

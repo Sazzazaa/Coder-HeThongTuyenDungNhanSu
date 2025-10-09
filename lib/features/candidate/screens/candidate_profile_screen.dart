@@ -135,6 +135,7 @@ class _CandidateProfileScreenState extends State<CandidateProfileScreen> {
           phone: _phone,
           location: _location,
           skills: _skills,
+          projects: _projects,
           githubUrl: _githubUrl,
           linkedinUrl: _linkedinUrl,
           portfolioUrl: _portfolioUrl,
@@ -156,6 +157,9 @@ class _CandidateProfileScreenState extends State<CandidateProfileScreen> {
         _desiredSalary = result['desiredSalary'];
         _workLocation = result['workLocation'];
         _skills = result['skills'];
+        if (result['projects'] != null) {
+          _projects = result['projects'];
+        }
       });
       
       if (mounted) {

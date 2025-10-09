@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:itjobhub/core/constants/app_constants.dart';
 import 'package:itjobhub/models/candidate_model.dart';
+import 'package:itjobhub/models/experience_project_model.dart';
+import 'package:itjobhub/features/candidate/screens/projects_screen.dart';
 
 class EditProfileScreen extends StatefulWidget {
   final String name;
@@ -9,6 +11,7 @@ class EditProfileScreen extends StatefulWidget {
   final String phone;
   final String location;
   final List<String> skills;
+  final List<ExperienceProject>? projects;
   final String? githubUrl;
   final String? linkedinUrl;
   final String? portfolioUrl;
@@ -22,6 +25,7 @@ class EditProfileScreen extends StatefulWidget {
     required this.phone,
     required this.location,
     required this.skills,
+    this.projects,
     this.githubUrl,
     this.linkedinUrl,
     this.portfolioUrl,
@@ -46,6 +50,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   final _skillController = TextEditingController();
 
   List<String> _skills = [];
+  List<ExperienceProject> _projects = [];
   WorkLocation _selectedWorkLocation = WorkLocation.hybrid;
 
   @override
@@ -60,6 +65,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     _portfolioController.text = widget.portfolioUrl ?? '';
     _desiredSalaryController.text = widget.desiredSalary?.toString() ?? '';
     _skills = List.from(widget.skills);
+    _projects = widget.projects != null ? List.from(widget.projects!) : [];
     _selectedWorkLocation = widget.workLocation ?? WorkLocation.hybrid;
   }
 
@@ -92,6 +98,21 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     });
   }
 
+  Future<void> _manageProjects() async {
+    final result = await Navigator.push<List<ExperienceProject>>(
+      context,
+      MaterialPageRoute(
+        builder: (context) => ProjectsScreen(initialProjects: _projects),
+      ),
+    );
+
+    if (result != null) {
+      setState(() {
+        _projects = result;
+      });
+    }
+  }
+
   void _saveProfile() {
     if (_formKey.currentState!.validate()) {
       // TODO: Save to backend/state management
@@ -108,6 +129,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             : null,
         'workLocation': _selectedWorkLocation,
         'skills': _skills,
+        'projects': _projects,
       });
     }
   }
@@ -294,6 +316,72 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                   style: TextStyle(color: Colors.grey[600]),
                 ),
               ),
+
+            const SizedBox(height: AppSizes.spacingXL),
+
+            // Experience Projects Section
+            _SectionHeader(title: 'Experience Projects'),
+            const SizedBox(height: AppSizes.spacingM),
+            Card(
+              child: InkWell(
+                onTap: _manageProjects,
+                borderRadius: BorderRadius.circular(12),
+                child: Padding(
+                  padding: const EdgeInsets.all(AppSizes.paddingL),
+                  child: Row(
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.all(12),
+                        decoration: BoxDecoration(
+                          color: AppColors.accent.withValues(alpha: 0.1),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Icon(
+                          Icons.work_outline,
+                          color: AppColors.accent,
+                          size: 28,
+                        ),
+                      ),
+                      const SizedBox(width: AppSizes.spacingM),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Manage Projects',
+                              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              '${_projects.length} project${_projects.length != 1 ? 's' : ''} added',
+                              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                color: Colors.grey[600],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Icon(
+                        Icons.chevron_right,
+                        color: Colors.grey[400],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: AppSizes.spacingS),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: AppSizes.paddingS),
+              child: Text(
+                'Showcase your professional experience by adding projects with technologies and achievements',
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: Colors.grey[600],
+                ),
+              ),
+            ),
 
             const SizedBox(height: AppSizes.spacingXL),
 

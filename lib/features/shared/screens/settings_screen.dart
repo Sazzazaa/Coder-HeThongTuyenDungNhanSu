@@ -3,6 +3,7 @@ import 'package:itjobhub/core/constants/app_constants.dart';
 import 'package:itjobhub/features/auth/screens/login_screen.dart';
 import 'package:itjobhub/features/candidate/screens/edit_profile_screen.dart' as candidate;
 import 'package:itjobhub/models/candidate_model.dart';
+import 'package:itjobhub/models/experience_project_model.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -43,6 +44,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         phone: '+84 123 456 789',
                         location: 'Ho Chi Minh City, Vietnam',
                         skills: ['Flutter', 'Dart', 'Firebase', 'React.js'],
+                        projects: ExperienceProject.getMockProjects(),
                         githubUrl: 'https://github.com/johndoe',
                         linkedinUrl: 'https://linkedin.com/in/johndoe',
                         portfolioUrl: 'https://johndoe.dev',
