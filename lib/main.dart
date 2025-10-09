@@ -1,49 +1,41 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'screen/swipe_screen.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'core/theme/app_theme.dart';
+import 'core/constants/app_constants.dart';
+import 'features/auth/screens/splash_screen.dart';
+import 'services/interview_service.dart';
 
-void main() {
-  runApp(const MyApp());
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  
+  // TODO: Initialize Firebase
+  // await Firebase.initializeApp();
+  
+  // TODO: Initialize Hive for local storage
+  // await Hive.initFlutter();
+  
+  // Initialize Interview Service with mock data
+  InterviewService().initialize();
+  
+  runApp(
+    const ProviderScope(
+      child: MyApp(),
+    ),
+  );
 }
 
-class MyApp extends StatelessWidget {
+class MyApp extends ConsumerWidget {
   const MyApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return MaterialApp(
-      title: 'Coder',
+      title: AppConstants.appName,
       debugShowCheckedModeBanner: false,
-      // Prefer dark interface globally
-      themeMode: ThemeMode.dark,
-      // Light theme (fallback if user overrides system setting)
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo, brightness: Brightness.light),
-        appBarTheme: const AppBarTheme(
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-          scrolledUnderElevation: 0,
-        ),
-        useMaterial3: true,
-      ),
-      // Dark theme (default via themeMode)
-      darkTheme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: Colors.indigo,
-          brightness: Brightness.dark,
-        ),
-        scaffoldBackgroundColor: const Color(0xFF0B1220), // subtle dark surface
-        appBarTheme: const AppBarTheme(
-          backgroundColor: Colors.transparent,
-          foregroundColor: Colors.white,
-          elevation: 0,
-          scrolledUnderElevation: 0,
-          systemOverlayStyle: SystemUiOverlayStyle.light,
-        ),
-        snackBarTheme: const SnackBarThemeData(behavior: SnackBarBehavior.floating),
-        useMaterial3: true,
-      ),
-      home: const SwipeScreen(),
+      theme: AppTheme.lightTheme,
+      darkTheme: AppTheme.darkTheme,
+      themeMode: ThemeMode.system,
+      home: const SplashScreen(),
     );
   }
 }
