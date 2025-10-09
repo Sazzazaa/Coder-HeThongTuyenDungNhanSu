@@ -1,4 +1,4 @@
-# 🚀 IT Job Finder
+# 🚀 ITJobHub
 
 A comprehensive Flutter mobile application connecting IT professionals with their dream jobs. Built with modern architecture and best practices.
 
